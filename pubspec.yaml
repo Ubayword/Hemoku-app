@@ -1,0 +1,53 @@
+name: hemoku
+description: "Aplikasi Anemia yang membantu pengguna mengelola kesehatan mereka dengan fitur-fitur seperti pengingat, informasi, dan komunitas."
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0' # Mengizinkan versi SDK yang lebih luas
+
+# --- BAGIAN DEPENDENSI UTAMA ---
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI
+  cupertino_icons: ^1.0.8
+
+  # Fungsionalitas
+  dio: ^5.5.0+1
+  shared_preferences: ^2.2.3
+  url_launcher: ^6.3.2
+  flutter_inappwebview: ^6.0.0   
+  awesome_notifications: any
+  permission_handler: ^12.0.1  
+  timezone: ^0.10.1
+  table_calendar: ^3.1.2
+  pinput: ^4.0.0
+  intl: ^0.20.2
+  flutter_pdfview: ^1.3.2
+  path_provider: ^2.1.5
+  http: ^1.4.0
+  youtube_player_flutter: ^9.1.2
+
+
+
+# --- BAGIAN DEPENDENSI DEVELOPMENT ---
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  flutter_lints: ^6.0.0 # Versi terbaru dari log Anda
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/blood_white.png
+    - assets/images/blood_red.png
+
+flutter_launcher_icons:
+  android: "launcher_icon" # Nama file ikon di folder res Android
+  ios: true
+  image_path: "assets/images/blood_red.png" # Path ke gambar ikon utama Anda
+  min_sdk_android: 21 # Required for adaptive icons
