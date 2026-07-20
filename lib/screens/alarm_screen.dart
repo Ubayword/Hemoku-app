@@ -230,30 +230,52 @@ class _AlarmScreenState extends State<AlarmScreen> {
     );
   }
 
-  Widget _buildHaidToggle() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-      decoration: BoxDecoration(
-        color: _isHaid ? AppColors.primaryRed.withAlpha(25) : Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text('Saya Sedang Haid', style: TextStyle(fontWeight: FontWeight.bold)),
-          _isSyncing
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Switch(
-                  value: _isHaid,
-                  onChanged: _onHaidChanged,
-                  activeColor: AppColors.primaryRed,
-                ),
-        ],
-      ),
+Widget _buildHaidToggle() {
+    return Column( // <-- Ubah dari Container ke Column agar bisa menampung teks peringatan
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          decoration: BoxDecoration(
+            color: _isHaid ? AppColors.primaryRed.withAlpha(25) : Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Saya Sedang Haid', style: TextStyle(fontWeight: FontWeight.bold)),
+              _isSyncing
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Switch(
+                      value: _isHaid,
+                      onChanged: _isAlarmOn ? _onHaidChanged : null, // <-- Hanya aktif jika alarm ON
+                      activeColor: AppColors.primaryRed,
+                    ),
+            ],
+          ),
+        ),
+        // --- PENAMBAHAN TEKS PENJELASAN DI SINI ---
+        if (_isHaid) // Hanya tampilkan jika status Haid ON
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              'Status Haid aktif selama 7 hari. Selama periode ini, pengingat akan aktif setiap hari dan status tidak dapat diubah.',
+              style: TextStyle(color: AppColors.primaryRed.withValues(alpha: 0.8), fontSize: 13, fontStyle: FontStyle.italic),
+            ),
+          )
+        else
+          const Padding(
+            padding: EdgeInsets.only(top: 8.0),
+            child: Text(
+              'Status Haid akan mengaktifkan pengingat harian selama 7 hari.',
+              style: TextStyle(color: Colors.black54, fontSize: 13),
+            ),
+          ),
+        // ------------------------------------------
+      ],
     );
   }
 }

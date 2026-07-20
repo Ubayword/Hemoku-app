@@ -31,7 +31,7 @@ class CustomHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 const Text(
-                  'Siap untuk cek Anemia hari ini?',
+                  'Mari pantau kesehatanmu hari ini!',
                   style: TextStyle(fontSize: 16, color: Colors.grey),
                   overflow: TextOverflow.ellipsis,
                 ),

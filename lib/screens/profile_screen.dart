@@ -180,11 +180,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.edit, color: Colors.white),
-              style: IconButton.styleFrom(backgroundColor: AppColors.primaryRed),
-            ),
           ],
         ),
       ),

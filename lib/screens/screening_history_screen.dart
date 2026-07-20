@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hemoku/models/screening_session_model.dart';
 import 'package:hemoku/services/api_service.dart';
 import 'package:intl/intl.dart'; // <-- Impor package intl
+import 'package:hemoku/screens/screening_result_screen.dart';
 
 class ScreeningHistoryScreen extends StatefulWidget {
   const ScreeningHistoryScreen({super.key});
@@ -88,7 +89,15 @@ class _ScreeningHistoryScreenState extends State<ScreeningHistoryScreen> {
                   subtitle: Text(history.riskLevel, style: TextStyle(color: riskColor, fontWeight: FontWeight.w500)),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                   onTap: () {
-                    // TODO: Navigasi ke halaman detail tes dengan history.id
+                    // Navigasi ke detail riwayat
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ScreeningResultScreen(
+                          result: history,
+                        ),
+                      ),
+                    );
                   },
                 ),
               );

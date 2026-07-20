@@ -68,6 +68,15 @@ class _SplashScreenState extends State<SplashScreen> {
                     letterSpacing: 1.5,
                   ),
                 ),
+                const SizedBox(height: 10),
+                const Text(
+                  'v1.0.1',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ],
             ),
           ),
